@@ -432,10 +432,10 @@ Task 3: "Поиск статей по теме Z"
 
 Хуки -- механизм перехвата и трансформации на определённых точках жизненного цикла агента.
 
-**PostToolUse** -- перехватывает результат инструмента перед передачей модели:
+**PreToolUse** -- перехватывает результат инструмента перед передачей модели:
 ```python
 # Пример: нормализация форматов дат из разных MCP-инструментов
-@hook("PostToolUse")
+@hook("PreToolUse")
 def normalize_dates(tool_result):
     # Конвертировать Unix timestamp -> ISO 8601
     # Конвертировать "Mar 5, 2025" -> "2025-03-05"
@@ -445,7 +445,7 @@ def normalize_dates(tool_result):
 **Хук перехвата исходящих вызовов** -- блокирует действия, нарушающие политику:
 ```python
 # Пример: блокировка возвратов выше $500
-@hook("PreToolUse")
+@hook("PostToolUse")
 def enforce_refund_limit(tool_call):
     if tool_call.name == "process_refund" and tool_call.args.amount > 500:
         return redirect_to_escalation(tool_call)
